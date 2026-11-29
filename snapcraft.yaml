@@ -33,7 +33,7 @@ apps:
 
 parts:
   curtail:
-    source: https://github.com
+    source: https://github.com/Huluti/Curtail.git
     source-tag: '1.17.0'
     source-depth: 1
     plugin: meson

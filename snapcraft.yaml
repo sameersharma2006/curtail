@@ -1,5 +1,5 @@
 name: curtail
-base: core24
+base: core26
 adopt-info: curtail
 grade: stable
 confinement: strict
@@ -21,6 +21,7 @@ apps:
     environment:
       PYTHONPATH: ${SNAP}/usr/lib/python3/dist-packages:$PYTHONPATH
     plugs:
+      - gsettings
       - home
       - network
       - network-bind
@@ -32,7 +33,7 @@ apps:
 
 parts:
   curtail:
-    source: https://github.com/Huluti/Curtail.git
+    source: https://github.com
     source-tag: '1.17.0'
     source-depth: 1
     plugin: meson
@@ -50,11 +51,15 @@ parts:
       snap/curtail/current/usr: usr
 
   oxipng:
-    source: https://github.com/shssoichiro/oxipng.git
-    source-tag: 'v10.2.1'
-    source-depth: 1
     after: [curtail]
-    plugin: rust
+    plugin: dump
+    source:
+      - on amd64: https://github.com
+      - on arm64: https://github.com
+    organize:
+      oxipng: usr/bin/oxipng
+    prime:
+      - usr/bin/oxipng
 
   deps:
     after: [oxipng]
@@ -64,15 +69,12 @@ parts:
       - scour
       - jpegoptim
     prime:
-      - usr/lib/*/libimagequant*
-      - usr/lib/python3
-      - usr/bin/dh_scour
       - usr/bin/jpegoptim
-      - usr/bin/scour
-      - usr/share/scour
       - usr/bin/pngquant
-      - usr/lib/*/libpng*
-      - usr/lib/*/libjpeg*
+      - usr/bin/scour
+      - usr/lib/*/libimagequant*
+      - usr/lib/python3/dist-packages/scour*
+      - usr/share/scour
 
   webp:
     after: [deps]
@@ -80,9 +82,8 @@ parts:
     stage-packages:
       - webp
     prime:
-      - usr/bin
-      - usr/lib/*/libwebp*
-      - usr/lib/*/libsharpyuv*
-      - usr/lib/*/libwebpmux*
-      - usr/lib/*/libwebpdemux*
+      - usr/bin/cwebp
+      - usr/bin/dwebp
+      - usr/bin/gif2webp
+      - usr/bin/webpmux
       - usr/lib/*/libgif*

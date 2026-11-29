@@ -37,7 +37,7 @@ parts:
     source-tag: '1.17.0'
     source-depth: 1
     plugin: meson
-    parse-info: [usr/share/metainfo/com.github.huluti.Curtail.appdata.xml]
+    parse-info: [usr/share/metainfo/com.github.huluti.Curtail.metainfo.xml]
     meson-parameters:
       - --prefix=/snap/curtail/current/usr
       - --buildtype=release

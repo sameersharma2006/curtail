@@ -54,8 +54,8 @@ parts:
     after: [curtail]
     plugin: dump
     source:
-      - on amd64: https://github.com
-      - on arm64: https://github.com
+      - on amd64: https://github.com/oxipng/oxipng/releases/download/v10.2.1/oxipng-10.2.1-x86_64-unknown-linux-gnu.tar.gz
+      - on arm64: https://github.com/oxipng/oxipng/releases/download/v10.2.1/oxipng-10.2.1-aarch64-unknown-linux-gnu.tar.gz
     organize:
       oxipng: usr/bin/oxipng
     prime:
